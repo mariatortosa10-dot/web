@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5f1">
+  <meta name="description" content="Acompaña a María y Javier Andrés en su boda en Granada el 24 de abril de 2027.">
+  <title>María &amp; Javier Andrés · 24.04.2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="portada">
+    <p class="etiqueta">Nos casamos</p>
+    <h1>María <span>&amp;</span> Javier Andrés</h1>
+    <div class="linea" aria-hidden="true"></div>
+    <p class="fecha">24 · 04 · 2027</p>
+    <p class="lugar">Granada</p>
+
+    <div class="cuenta" id="cuenta-atras" aria-label="Cuenta atrás para la boda" aria-live="off">
+      <div><span id="dias">--</span><small>días</small></div>
+      <div><span id="horas">--</span><small>horas</small></div>
+      <div><span id="minutos">--</span><small>min</small></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="programa" aria-label="Programa de la boda">
+      <p class="etiqueta">El día</p>
+      <div class="evento">
+        <span class="hora">12:30</span>
+        <div>
+          <h2>Ceremonia</h2>
+          <p>Iglesia de Santo Domingo, Granada</p>
+        </div>
+      </div>
+      <div class="evento">
+        <span class="hora">14:30</span>
+        <div>
+          <h2>Celebración</h2>
+          <p>Cortijo de Enmedio, salida de La Zubia</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="confirmacion" aria-labelledby="titulo-confirmacion">
+      <p class="etiqueta">Confirmación</p>
+      <h2 id="titulo-confirmacion">¿Nos acompañas?</h2>
+      <p class="intro">Rellena el formulario antes del 1 de marzo de 2027.</p>
+
+      <!-- Sustituye TU_ID por el identificador de tu formulario de Formspree. -->
+      <form id="formulario-boda" action="https://formspree.io/f/TU_ID" method="POST">
+        <input type="hidden" name="_subject" value="Confirmación de boda · María y Javier Andrés">
+
+        <fieldset>
+          <legend>Asistencia</legend>
+          <div class="opciones">
+            <label><input type="radio" name="asistencia" value="si" required><span>Sí, allí estaré</span></label>
+            <label><input type="radio" name="asistencia" value="no"><span>No podré asistir</span></label>
+          </div>
+        </fieldset>
+
+        <div id="bloque-acompanante" class="oculto">
+          <fieldset>
+            <legend>¿Vienes acompañado?</legend>
+            <div class="opciones">
+              <label><input type="radio" name="acompanado" value="si"><span>Sí</span></label>
+              <label><input type="radio" name="acompanado" value="no"><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <div id="bloque-nombres" class="oculto campo">
+            <label>Número de acompañantes
+              <input type="number" name="num_acompanantes" min="1" max="10" value="1">
+            </label>
+            <label>Nombres de los acompañantes
+              <textarea name="nombres_acompanantes" rows="2"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div id="bloque-transporte" class="oculto">
+          <fieldset>
+            <legend>Autobús</legend>
+            <div class="opciones">
+              <label><input type="radio" name="autobus" value="ida_vuelta"><span>Ida y vuelta</span></label>
+              <label><input type="radio" name="autobus" value="solo_ida"><span>Solo ida</span></label>
+              <label><input type="radio" name="autobus" value="solo_vuelta"><span>Solo vuelta</span></label>
+              <label><input type="radio" name="autobus" value="no"><span>No usaré autobús</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div id="bloque-alimentacion" class="oculto">
+          <label class="campo">Intolerancias o alergias alimentarias
+            <textarea name="intolerancias" rows="2"></textarea>
+          </label>
+          <label class="campo">Sugerencias alimentarias
+            <textarea name="sugerencias" rows="2"></textarea>
+          </label>
+        </div>
+
+        <label class="campo">Nombre del titular de la invitación
+          <input type="text" name="nombre" autocomplete="name" required>
+        </label>
+
+        <button type="submit">Enviar confirmación</button>
+        <p id="mensaje-enviado" class="oculto" role="status">Gracias. Hemos recibido tu confirmación.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="linea" aria-hidden="true"></div>
+    <p>María &amp; Javier Andrés</p>
+  </footer>
+
+  <script src="js/formulario.js" defer></script>
+</body>
+</html>
